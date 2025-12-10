@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url("https://i.pinimg.com/1200x/a6/8e/9e/a68e9e563df5c017fa8754e1d0e04e66.jpg");
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+    }
+
+    .auth-box {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      padding: 2.5rem;
+      width: 380px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .auth-box h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #64d6df;
+    }
+
+    .auth-box input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .auth-box input::placeholder {
+      color: #ccc;
+    }
+
+    .auth-box button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .auth-box button:hover {
+      background: #1d4ed8;
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .auth-footer a {
+      color: #64d6df;
+      text-decoration: none;
+    }
+
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-box">
+  <h2>Create Account</h2>
+  <input type="text" id="signup-name" placeholder="Full Name" required>
+  <input type="email" id="signup-email" placeholder="Email" required>
+  <input type="password" id="signup-password" placeholder="Password" required>
+  <input type="password" id="signup-confirm-password" placeholder="Confirm Password" required>
+
+  <button type="button" onclick="signup()">Sign Up</button>
+
+  <script src="auth.js"></script>
+
+
+    <div class="auth-footer">
+      Already have an account?  
+      <a href="signin.html">Sign in</a>
+    </div>
+  </div>
+
+</body>
+</html>

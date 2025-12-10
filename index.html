@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PORTFOLIO</title>
+
+  <script>
+function showInterest(id) {
+  const allContents = document.querySelectorAll('.interest-content');
+  const target = document.getElementById(id);
+
+  const isOpen = target.style.display === "block";
+
+  allContents.forEach(content => {
+    content.style.display = "none";
+  });
+
+  if (!isOpen) {
+    target.style.display = "block";
+  }
+}
+</script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+    margin: 0;
+    min-height: 100vh;
+    color: white;
+    background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("https://i.pinimg.com/736x/a7/41/d2/a741d283b547c980dc78467656f56071.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    }
+
+    header {
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header h1 {
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    nav a {
+      position: relative;
+      margin-left: 1.5rem;
+      padding: 0.5rem 1rem;
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      font-size: 1.2rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      background: rgba(100, 214, 223, 0.15);
+      color: #1900fc;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: #1900fc;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    nav a:hover::after {
+      width: 60%;
+    }
+
+    nav a:last-child {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    }
+
+    nav a:last-child:hover {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    }
+
+
+    section {
+      padding: 5rem 2rem;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h2 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    p {
+      font-size: 1.5rem;
+      opacity: 0.85;
+      line-height: 1.6;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      text-align: center;
+    }
+
+    .projects-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    .project-card {
+      background: #33354a;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(139, 233, 253, 0.5);
+    }
+    .project-card h3 {
+      margin-bottom: 0.5rem;
+      color: #64d6df;
+    }
+    .project-card p {
+      font-size: 1rem;
+      opacity: 0.75;
+      text-align: left;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      opacity: 0.7;
+      font-size: 1  rem;
+      letter-spacing: 0.5px;
+    }
+
+    .interest-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .interest-buttons button {
+      padding: 10px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background-color: #2563eb;
+      color: rgb(255, 255, 255);
+      transition: background 0.3s ease;
+    }
+
+    .interest-buttons button:hover {
+      background-color: #1d4ed8;
+    }
+
+    .interest-content {
+      display: none;
+    }
+
+    .image-container {
+      display: flex;
+      flex-direction: row;
+      overflow-x: auto;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .image-container img {
+      width: 300px;
+      height: auto;
+      border-radius: 12px;
+      object-fit: cover;
+      margin: 10px;
+    }
+
+    
+    ::-webkit-scrollbar {
+      height: 10px;
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(4px);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #64748b, #94a3b8);
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      transition: 0.3s ease;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(135deg, #94a3b8, #cbd5e1);
+    }
+
+  </style>
+</head>
+
+<script>
+  if (!localStorage.getItem("loggedInUser")) {
+    window.location.href = "signin.html";
+  }
+</script>
+
+<body>
+
+<header>
+  <h1>Welcome to my Website</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+
+    <a href="#" class="nav-link" onclick="logout()">Logout</a>
+
+    <script src="auth.js"></script>
+
+  </nav>
+</header>
+
+<section id="home">
+  <h2>Greeting</h2>
+  <p>Hi, my name is Anthony James, but you can call me by my nickname, AJ.</p>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p>Hi! I’m Anthony James C. Bansil, 19 years old, and currently studying Bachelor of Science in Information Technology at CSU. I enjoy exploring new ideas and learning every day, balancing my time between hobbies, skills, and passions that keep me curious and creative. I strive to turn those passions into meaningful experiences. I value growth, creativity, and staying engaged with the world around me. </p>
+</section>
+
+<section id="projects">
+  <h2>Personal Interests</h2>
+
+  <div class="interest-buttons">
+    <button onclick="showInterest('hobbies')">Hobbies</button>
+    <button onclick="showInterest('skills')">Skills</button>
+    <button onclick="showInterest('passions')">Passions</button>
+    <button onclick="showInterest('goals')">Goals</button>
+    <button onclick="showInterest('mindset')">Mindset</button>
+    <button onclick="showInterest('values')">Values</button>
+    <button onclick="showInterest('images')">Images</button>
+  </div>
+
+  <div class="projects-grid">
+
+    <div id="hobbies" class="project-card interest-content">
+      <h3>Hobbies</h3>
+      <p>Reading & Self-Learning</p>
+      <p>Exploring New Technology</p>
+      <p>Creative Writing</p>
+      <p>Listening to Music</p>
+      <p>Watching Documentaries</p>
+      <p>Photography</p>
+      <p>Minimalist Design Browsing</p>
+      <p>Journaling</p>
+      <p>Walking & Light Exercise</p>
+      <p>Organizing Personal Projects</p>
+    </div>
+
+    <div id="skills" class="project-card interest-content">
+      <h3>Skills</h3>
+      <p>Critical Thinking</p>
+      <p>Decision Making</p>
+      <p>Time Management</p>
+      <p>Organization</p>
+      <p>Problem Solving</p>
+      <p>Conflict Resolution</p>
+      <p>Financial Awareness</p>
+      <p>Emotional Intelligence</p>
+      <p>Adaptability</p>
+      <p>Self-Discipline</p>
+    </div>
+
+    <div id="passions" class="project-card interest-content">
+      <h3>Passions</h3>
+      <p>Personal Growth</p>
+      <p>Problem Solving</p>
+      <p>Continuous Learning</p>
+      <p>Helping Others</p>
+      <p>Mental Well-Being</p>
+      <p>Purposeful Living</p>
+      <p>Creativity & Innovation</p>
+      <p>Technology & Digital Tools</p>
+      <p>Self-Improvement</p>
+      <p>Building Meaningful Skills</p>
+    </div>
+
+    <div id="goals" class="project-card interest-content">
+      <h3>Goals</h3>
+      <p>Long-Term Financial Stability</p>
+      <p>Building a Consistent Daily Routine</p>
+      <p>Career Growth & Skill Advancement</p>
+      <p>Creating Meaningful Projects</p>
+      <p>Maintaining Work–Life Balance</p>
+      <p>Developing Strong Professional Networks</p>
+      <p>Continuous Self-Improvement</p>
+      <p>Achieving Personal Independence</p>
+      <p>Expanding Global Perspective</p>
+      <p>Living a Purpose-Driven Life</p>
+    </div>
+
+    <div id="mindset" class="project-card interest-content">
+      <h3>Mindset</h3>
+      <p>Growth-Oriented Thinking</p>
+      <p>Patience in Progress</p>
+      <p>Calm Under Pressure</p>
+      <p>Open-Minded Perspective</p>
+      <p>Accountability & Ownership</p>
+      <p>Adaptability to Change</p>
+      <p>Resilience Through Challenges</p>
+      <p>Curiosity-Driven Learning</p>
+      <p>Intentional Decision-Making</p>
+      <p>Positive Self-Reflection</p>
+    </div>
+
+    <div id="values" class="project-card interest-content">
+      <h3>Values</h3>
+      <p>Integrity</p>
+      <p>Respect for Others</p>
+      <p>Consistency</p>
+      <p>Personal Responsibility</p>
+      <p>Empathy</p>
+      <p>Honesty</p>
+      <p>Balance</p>
+      <p>Reliability</p>
+      <p>Authenticity</p>
+      <p>Self-Respect</p>
+    </div>
+
+    <div id="images" class="project-card interest-content">
+      <h3>Images</h3>
+
+      <div class="image-container">
+        <img src="https://scontent.fcgy1-3.fna.fbcdn.net/v/t39.30808-6/474621657_463646613476963_2402238996454882778_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeFkpGb35dOOJiraVd5a3uiIyBKfYnTYg-zIEp9idNiD7JrRje5oI_gVxKz5_jI5eViQQCXN5WQmZNLiYQNzfz0k&_nc_ohc=HMW1Sp-FVMMQ7kNvwHPIXQR&_nc_oc=AdmPpH-xPYshKJavW1d0-5tIWRhy8hGbrUCx2Q3X0xP791y3HNtS0Sherq0MsC9EhqM&_nc_zt=23&_nc_ht=scontent.fcgy1-3.fna&_nc_gid=Xj58sNahu0uoaYG-xgc1IA&oh=00_AfmiOe1gOxrPEd59tDcFdOeNVYPnMiPIWvMFlpee_sqKOA&oe=693EEEF7" alt="leaning on the car">
+        <img src="https://scontent.fcgy1-3.fna.fbcdn.net/v/t39.30808-6/477954793_478227795352178_1769123333651369872_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeG4RPkszXjEg4-vtfRbGrJz-b82bNyCJ1_5vzZs3IInX3lQfvf_e-aw3DAKmGoCIweMOXQZicIUlm0tzj_VSniR&_nc_ohc=GvJaslYOs5MQ7kNvwEIo1UF&_nc_oc=AdldpRthdDGzoTu0_xl0nIY9U2uLw_bfzcwPyucOpX6hTEVxT_GgwBdo_lJeUT6Yo20&_nc_zt=23&_nc_ht=scontent.fcgy1-3.fna&_nc_gid=swkYGDL2PohQc6Rhb0YijQ&oh=00_AfkfHyWZG0h9WGwCFd2fPa5awsw3EQM0MsnyCOxzp_u_Kg&oe=693F0DDB" alt="sitting at the cafe">
+        <img src="https://scontent.fcgy1-3.fna.fbcdn.net/v/t39.30808-6/506350354_569017999606490_757267575178831401_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeHyLNzRVX-g_vANsMWLiZY8vxYGHDOPZva_FgYcM49m9o3r7idt0kGsPJ_GtSsFJ485pYrmrQYu-I78zO1eLV03&_nc_ohc=FbZhxJrM2xIQ7kNvwHiSW4G&_nc_oc=AdnQhVhj9knrTTCRvvuaGIYy5owj7bLtDcXUY8D1rXbPBt2dq1VOczFvC9SRxxT94K8&_nc_zt=23&_nc_ht=scontent.fcgy1-3.fna&_nc_gid=d9e2v4USC217y9ar6aETDw&oh=00_AflCRbZE8P7Roay-3PNvMMdopHAb4ZDmRxQjoFGKBlnaaA&oe=693EE61C" alt="walking at the ruined church">
+        <img src="https://scontent.fcgy1-3.fna.fbcdn.net/v/t39.30808-6/484272194_503033622871595_7138673981689146299_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeF8UDLDO-ucFsFhjnt9gh6I5kmyD3PQV3HmSbIPc9BXcVH4xOLufVjYmZeIoxHN7Gw3l5BKpPP6fBUwYSXgZJFZ&_nc_ohc=o8Kupfk6hE8Q7kNvwG40BUN&_nc_oc=AdlYDJxb5bAYpB0YPSmTTbNN2_Ba7yiq09voz6FgVp6y55oZBA5BZp34cUhw0SfxlwE&_nc_zt=23&_nc_ht=scontent.fcgy1-3.fna&_nc_gid=CSzv-fgd4L3ttnyNq1HeZA&oh=00_Afkw40eDx4a4rfZsplopTaOFjya3PthImg33JlBQKsnnsA&oe=693F02F2" alt="looking down at the stairs">
+        <img src="https://scontent.fcgy1-1.fna.fbcdn.net/v/t39.30808-6/475356961_467932686381689_3024715819754825215_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeHiegJHJk9Yofhk6hj0onvyi5_2hLXmOeyLn_aEteY57EvXDTYAAK2ZLXptbtbxeOd7Bz-m3srCud1d5-q1ysD2&_nc_ohc=Qj78Eaa-Vi4Q7kNvwHcA7Kf&_nc_oc=Adkk9sbEj1W-qjYs1r-NUp1FB8smB6p-wAYgLPedCPWrGwUwxUh-IN8mtBcNVQF7gqc&_nc_zt=23&_nc_ht=scontent.fcgy1-1.fna&_nc_gid=vi6HraokGXPPuHP4kKnW9Q&oh=00_AfnCs0oi29I5muIABGCFTvYUG35oL5vQaEi6KB8MjA4AzQ&oe=693F0D9D" alt="silhouette">
+        <img src="https://scontent.fcgy1-3.fna.fbcdn.net/v/t39.30808-6/473448106_457615070746784_115652894991857840_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeEF_8ACJutCdNIden6QHwSqywQeYgwVbXbLBB5iDBVtdvv_mpn7225hzPWrSKCDp8X_HmQ_rcalS3WjO0lDWhFc&_nc_ohc=Kz-ecHYOGooQ7kNvwFW8Mut&_nc_oc=AdlG78O52vVhUxQdsjnbp0ThV17N4kd9OkIbyVvwdWR4Vytqs19Qmd1EwQDhNJyOUbk&_nc_zt=23&_nc_ht=scontent.fcgy1-3.fna&_nc_gid=TOowuez1Wr0iokdtsck8UQ&oh=00_Afk8bqNibHovtuSmkYREyrOy9rdkmIaTbBKDp-VC_CG4Hw&oe=693EE8E0" alt="looking at the side">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <p>Feel free to contact me via Email, Social Media, or Phone.</p>
+  <p>Email: <a href="mailto:Email">anthonyjamesbansil142@gmail.com</a></p>
+  <p>Email: <a href="mailto:Email">anthonyjames.bansil@csucc.edu.ph</a></p>
+  <p>Facebook: <a href="mailto:yourFacebook">Anthony James Bansil</a></p>
+  <p>Youtube: <a href="mailto:yourYoutube">Anthony james bansil</a></p>
+  <p>Instagram: <a href="mailto:yourInstagram">_ajaa.zx</a></p>
+  <p>Threads: <a href="mailto:yourThreads">_ajaa.zx</a></p>
+  <p>Telegram: <a href="mailto:yourTelegram">ajaa</a></p>
+  <p>Tiktok: <a href="mailto:yourTiktok">Zax</a></p>
+  <p>Spotify: <a href="mailto:yourSpotify">Toni</a></p>
+  <p>WhatsApp: <a href="mailto:yourWhatsApp">Toni</a></p>
+  <p>X: <a href="mailto:yourX">Toni</a></p>
+  <p>1st Phone Number: <a href="mailto:your1st Phone Number">09709644045</a></p>
+  <p>2nd Phone Number: <a href="mailto:your2nd Phone Number">09509038148</a></p>
+</section>
+
+<footer>
+  © anthonyjames.bansil@csucc.edu.ph
+</footer>
+
+</body>
+</html>
+  
